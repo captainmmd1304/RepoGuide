@@ -1,0 +1,208 @@
+[
+  {
+    "id": "q01",
+    "commit": "A",
+    "split": "development",
+    "evidence_status": "supported",
+    "question": "Where do I change the retry limit, and which test covers it?",
+    "expected_spans": [
+      {"path": "payments/settings.py", "start_line": 1, "end_line": 1},
+      {"path": "tests/test_worker.py", "start_line": 8, "end_line": 12}
+    ]
+  },
+  {
+    "id": "q02",
+    "commit": "B",
+    "split": "development",
+    "evidence_status": "supported",
+    "question": "Where do I change the retry limit, and which test covers it?",
+    "expected_spans": [
+      {"path": "payments/retry.py", "start_line": 1, "end_line": 1},
+      {"path": "tests/test_worker.py", "start_line": 8, "end_line": 12}
+    ]
+  },
+  {
+    "id": "q03",
+    "commit": "A",
+    "split": "development",
+    "evidence_status": "supported",
+    "question": "Where is charge_payment defined?",
+    "expected_spans": [
+      {"path": "payments/worker.py", "start_line": 8, "end_line": 14}
+    ]
+  },
+  {
+    "id": "q04",
+    "commit": "B",
+    "split": "development",
+    "evidence_status": "supported",
+    "question": "What does the worker return if the gateway accepts a charge?",
+    "expected_spans": [
+      {"path": "payments/worker.py", "start_line": 8, "end_line": 11}
+    ]
+  },
+  {
+    "id": "q05",
+    "commit": "A",
+    "split": "development",
+    "evidence_status": "supported",
+    "question": "What exception signals that the gateway may succeed on another attempt?",
+    "expected_spans": [
+      {"path": "payments/worker.py", "start_line": 4, "end_line": 5}
+    ]
+  },
+  {
+    "id": "q06",
+    "commit": "B",
+    "split": "development",
+    "evidence_status": "supported",
+    "question": "Which module does the worker import RETRY_LIMIT from?",
+    "expected_spans": [
+      {"path": "payments/worker.py", "start_line": 1, "end_line": 1}
+    ]
+  },
+  {
+    "id": "q07",
+    "commit": "A",
+    "split": "development",
+    "evidence_status": "supported",
+    "question": "Where is DEFAULT_CURRENCY set?",
+    "expected_spans": [
+      {"path": "payments/settings.py", "start_line": 3, "end_line": 3}
+    ]
+  },
+  {
+    "id": "q08",
+    "commit": "A",
+    "split": "development",
+    "evidence_status": "supported",
+    "question": "Where is the retry policy described in the README?",
+    "expected_spans": [
+      {"path": "README.md", "start_line": 7, "end_line": 10}
+    ]
+  },
+  {
+    "id": "q09",
+    "commit": "B",
+    "split": "development",
+    "evidence_status": "supported",
+    "question": "Which test proves that a charge can succeed after a gateway hiccup?",
+    "expected_spans": [
+      {"path": "tests/test_worker.py", "start_line": 14, "end_line": 17}
+    ]
+  },
+  {
+    "id": "q10",
+    "commit": "A",
+    "split": "development",
+    "evidence_status": "partial",
+    "question": "How many retries are allowed, and what is the delay between them?",
+    "expected_spans": [
+      {"path": "payments/settings.py", "start_line": 1, "end_line": 1},
+      {"path": "payments/worker.py", "start_line": 8, "end_line": 14}
+    ],
+    "missing_evidence": "A configured delay or backoff policy between attempts."
+  },
+  {
+    "id": "q11",
+    "commit": "B",
+    "split": "development",
+    "evidence_status": "insufficient",
+    "question": "Which webhook handler verifies the gateway signature?",
+    "expected_spans": [],
+    "missing_evidence": "A webhook handler or signature verification code."
+  },
+  {
+    "id": "q12",
+    "commit": "A",
+    "split": "development",
+    "evidence_status": "insufficient",
+    "question": "Where is the database migration for storing receipts?",
+    "expected_spans": [],
+    "missing_evidence": "A database migration for receipts."
+  },
+  {
+    "id": "q13",
+    "commit": "B",
+    "split": "held-out",
+    "evidence_status": "supported",
+    "question": "Where does the original gateway exception escape after all attempts are used?",
+    "expected_spans": [
+      {"path": "payments/worker.py", "start_line": 12, "end_line": 14}
+    ]
+  },
+  {
+    "id": "q14",
+    "commit": "A",
+    "split": "held-out",
+    "evidence_status": "supported",
+    "question": "Which test checks that a rejected payment is submitted only once?",
+    "expected_spans": [
+      {"path": "tests/test_worker.py", "start_line": 19, "end_line": 23}
+    ]
+  },
+  {
+    "id": "q15",
+    "commit": "B",
+    "split": "held-out",
+    "evidence_status": "supported",
+    "question": "Where does the worker stop retrying, and which test checks the total number of calls?",
+    "expected_spans": [
+      {"path": "payments/worker.py", "start_line": 8, "end_line": 14},
+      {"path": "tests/test_worker.py", "start_line": 8, "end_line": 12}
+    ]
+  },
+  {
+    "id": "q16",
+    "commit": "B",
+    "split": "held-out",
+    "evidence_status": "supported",
+    "question": "How many total charge calls can one payment make after including the initial attempt?",
+    "expected_spans": [
+      {"path": "payments/retry.py", "start_line": 1, "end_line": 1},
+      {"path": "payments/worker.py", "start_line": 8, "end_line": 14}
+    ]
+  },
+  {
+    "id": "q17",
+    "commit": "B",
+    "split": "held-out",
+    "evidence_status": "supported",
+    "question": "Where can I find the documented behavior for permanent gateway errors?",
+    "expected_spans": [
+      {"path": "README.md", "start_line": 7, "end_line": 10}
+    ]
+  },
+  {
+    "id": "q18",
+    "commit": "A",
+    "split": "held-out",
+    "evidence_status": "supported",
+    "question": "Where does the worker call the gateway, and which test verifies the payment ID passed to it?",
+    "expected_spans": [
+      {"path": "payments/worker.py", "start_line": 8, "end_line": 11},
+      {"path": "tests/test_worker.py", "start_line": 19, "end_line": 23}
+    ]
+  },
+  {
+    "id": "q19",
+    "commit": "B",
+    "split": "held-out",
+    "evidence_status": "partial",
+    "question": "What is the default currency, and which test checks that the worker sends it to the gateway?",
+    "expected_spans": [
+      {"path": "payments/settings.py", "start_line": 1, "end_line": 1},
+      {"path": "payments/worker.py", "start_line": 8, "end_line": 11}
+    ],
+    "missing_evidence": "A test asserting that the worker sends a currency to the gateway."
+  },
+  {
+    "id": "q20",
+    "commit": "A",
+    "split": "held-out",
+    "evidence_status": "insufficient",
+    "question": "Which environment variable supplies the production gateway API key?",
+    "expected_spans": [],
+    "missing_evidence": "Production gateway configuration or an API key environment variable."
+  }
+]
